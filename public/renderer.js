@@ -103,11 +103,41 @@ function gateway(ctx) {
   ctx.fillText(startText, 450, 86)
 }
 
-function kartTexture(image, index) {
-  return bitmap(500, 490, (ctx) => {
+function drawDario(ctx, cover) {
+  // Trace the original photo in the 794 × 1330 cover's pixel coordinates.
+  const head = new Path2D(
+    'M198 760 Q170 746 163 714 L155 702 Q140 677 155 656 ' +
+      'Q149 633 172 620 L190 614 Q194 594 217 589 ' +
+      'Q232 567 253 575 Q270 560 281 579 Q303 566 316 580 ' +
+      'Q333 580 337 605 Q353 615 355 628 Q376 644 372 673 ' +
+      'Q380 690 377 706 Q388 710 384 730 Q393 745 394 773 ' +
+      'Q397 818 370 841 Q330 879 281 847 Q240 822 218 786 Q202 783 198 760 Z',
+  )
+  ctx.clearRect(110, 0, 280, 200)
+  ctx.translate(244, 77)
+  ctx.rotate(0.18)
+  ctx.scale(1.08, 1.08)
+  ctx.translate(-274, -715)
+  ctx.lineJoin = 'round'
+  ctx.strokeStyle = '#191444'
+  ctx.lineWidth = 18
+  ctx.stroke(head)
+  ctx.strokeStyle = '#fff'
+  ctx.lineWidth = 11
+  ctx.stroke(head)
+  ctx.clip(head)
+  ctx.drawImage(cover, 0, 0)
+}
+
+function kartTexture(image, index, cover) {
+  const headroom = index === 0 ? 96 : 0
+  return bitmap(500, 490 + headroom, (ctx) => {
+    ctx.translate(0, headroom)
     if (index) ctx.filter = 'hue-rotate(' + hues[index] + 'deg)'
     ctx.drawImage(image, 0, 0, 500, 490)
-    if (index) {
+    if (index === 0) {
+      drawDario(ctx, cover)
+    } else {
       ctx.filter = 'none'
       oval(ctx, 250, 107, 60, 60, '#141242')
       ctx.fillStyle = markers[index]
@@ -143,13 +173,14 @@ export class Renderer {
   }
 
   async load() {
-    const [sky, driver] = await Promise.all([
+    const [sky, driver, cover] = await Promise.all([
       picture('orbit.png'),
       picture('kart.png'),
+      picture('dario-kart.png'),
       document.fonts.load('24px Russo'),
     ])
     this.sky = sky
-    this.karts = hues.map((_, i) => kartTexture(driver, i))
+    this.karts = hues.map((_, i) => kartTexture(driver, i, cover))
     this.coin = bitmap(160, 160, coin)
     this.banana = bitmap(120, 120, banana)
     this.gate = bitmap(900, 120, gateway)
@@ -406,7 +437,7 @@ export class Renderer {
     if (p.depth < 1) return
     const player = index === 0
     const w = p.scale * (player ? 2.64 : 2.52)
-    const h = w * 0.88
+    const h = w * 0.88 * (this.karts[index].height / 490)
     ctx.save()
     if (!player) ctx.globalAlpha = clamp(1 + distance / 4, 0, 1)
     ctx.translate(p.x, p.y)
