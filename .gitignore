@@ -3,3 +3,4 @@ dist/
 .next/
 .wrangler/
 *.tgz
+*.tsbuildinfo
