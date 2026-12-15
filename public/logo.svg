@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 272">
+  <defs>
+    <linearGradient id="chrome" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset=".47" stop-color="white"/>
+      <stop offset=".5" stop-color="#c5dcff"/><stop offset=".94" stop-color="#f6ffff"/><stop offset="1" stop-color="#92caff"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fffab5"/><stop offset=".11" stop-color="#ffef43"/><stop offset=".49" stop-color="#ffda08"/>
+      <stop offset=".5" stop-color="#ffba00"/><stop offset=".95" stop-color="#ff8806"/><stop offset="1" stop-color="#ffdb22"/>
+    </linearGradient>
+    <path id="dario" fill-rule="evenodd" d="M0 0H69Q100 0 100 28V73Q100 100 69 100H0ZM34 26V74H59Q66 74 66 67V33Q66 26 59 26Z
+    M101 100 136 0H184L219 100H182L177 82H142L137 100ZM149 58H170L160 24Z
+    M224 0H296Q324 0 324 27V41Q324 59 308 64L330 100H290L273 68H258V100H224ZM258 24V45H283Q290 45 290 39V30Q290 24 283 24Z
+    M336 0H371V100H336Z
+    M381 30Q381 0 414 0H452Q485 0 485 30V70Q485 100 452 100H414Q381 100 381 70ZM416 33V67Q416 74 423 74H443Q450 74 450 67V33Q450 26 443 26H423Q416 26 416 33Z"/>
+    <path id="kart" fill-rule="evenodd" d="M0 0H37V37H49L77 0H120L78 52L120 108H74L48 66H37V108H0Z
+    M114 108 154 0H206L244 108H203L197 88H160L154 108ZM168 62H190L179 26Z
+    M249 0H327Q357 0 357 29V44Q357 63 340 69L363 108H320L301 74H286V108H249ZM286 26V49H313Q320 49 320 42V33Q320 26 313 26Z
+    M363 0H480V30H440V108H402V30H363Z"/>
+    <g id="letters"><use href="#dario"/><use href="#kart" x="2" y="111"/></g>
+    <path id="glint" d="M0-23Q1-2 5-1L24 0Q1 1 1 5L0 23Q-1 1-5 1L-24 0Q-1-1-1-5Z" fill="#fff"/>
+  </defs>
+  <g transform="translate(62 29) rotate(-3 243 108) skewX(-12)" stroke-linejoin="round">
+    <use href="#letters" y="10" stroke="#090b39" stroke-width="25"/>
+    <use href="#letters" y="6" stroke="#648dff" stroke-width="21"/>
+    <use href="#letters" stroke="#fff" stroke-width="20"/>
+    <use href="#letters" stroke="#0b103d" stroke-width="15"/>
+    <use href="#dario" y="5" fill="#5d78c5"/>
+    <use href="#dario" fill="url(#chrome)"/>
+    <use href="#kart" x="2" y="116" fill="#db390b"/>
+    <use href="#kart" x="2" y="111" fill="url(#gold)"/>
+  </g>
+  <use href="#glint" transform="translate(118 33) rotate(12)"/>
+  <use href="#glint" transform="translate(450 212) scale(.8)"/>
+</svg>
