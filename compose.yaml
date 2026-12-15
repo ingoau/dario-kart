@@ -1,0 +1,18 @@
+services:
+  race:
+    image: nginx:alpine
+    mem_limit: 64m
+    restart: unless-stopped
+    labels:
+      owner: dario-kart
+      worktree: 1cc2832b
+    ports:
+      - "127.0.0.1:${APP_PORT:-0}:80"
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+networks:
+  default:
+    labels:
+      owner: dario-kart
+      worktree: 1cc2832b

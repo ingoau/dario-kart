@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270">
+<defs>
+ <linearGradient id="silver" x2="0" y2="1">
+ <stop stop-color="white"/><stop offset=".43" stop-color="#e9f1ff"/><stop offset=".47" stop-color="#abb4cc"/><stop offset=".56" stop-color="#e0e6f2"/><stop offset=".94" stop-color="white"/><stop offset="1" stop-color="#8d91a7"/>
+ </linearGradient>
+ <linearGradient id="eight" x1=".6" x2=".4" y2="1">
+ <stop stop-color="#03cfff"/><stop offset=".23" stop-color="#0084eb"/><stop offset=".47" stop-color="#5a49ca"/><stop offset=".7" stop-color="#da197c"/><stop offset="1" stop-color="#ff163a"/>
+ </linearGradient>
+ <linearGradient id="rain">
+ <stop stop-color="#82ff37"/><stop offset=".16" stop-color="#21fbff"/><stop offset=".3" stop-color="#d682ff"/><stop offset=".38" stop-color="#ff48c4"/><stop offset=".5" stop-color="#ffdb4a"/><stop offset=".62" stop-color="#ff51a9"/><stop offset=".75" stop-color="#a18bff"/><stop offset=".9" stop-color="#22fcff"/><stop offset="1" stop-color="#9aff3d"/>
+ </linearGradient>
+ <filter id="glow" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+ <path id="eightPath" d="M681 138C657 111 610 62 671 35C750 -1 831 63 726 111C648 146 527 173 591 226C636 264 769 227 681 138Z"/>
+ <clipPath id="bridge"><path d="M616 133L749 75V154L616 190Z"/></clipPath>
+ <path id="front" clip-path="url(#bridge)" d="M671 35C750 -1 831 63 726 111C648 146 527 173 591 226"/>
+ <path id="kart" fill-rule="evenodd" d="M329 66H360V86L384 66H416L385 92L414 121H380L360 101V121H329ZM399 121L433 66H465L497 121H469L449 81L437 106H455L462 121ZM494 121V66H558Q583 66 580 87Q579 99 561 101L584 121H549L523 94H545Q553 94 553 86Q553 80 544 80H519V121ZM582 66H670V82H639V121H613V82H582Z"/>
+ <path id="deluxe" fill-rule="evenodd" d="M67 170H124L139 184V211L124 225H67ZM83 183V212H117L123 206V189L117 183ZM151 170H217V183H167V191H213V203H167V212H217V225H151ZM231 170H247V211H295V225H231ZM306 170H322V205L328 211H353L359 205V170H375V211L360 225H321L306 211ZM387 170H408L425 187L442 170H463L436 197L464 225H442L425 207L407 225H386L414 197ZM475 170H541V183H491V191H537V203H491V212H541V225H475Z"/>
+</defs>
+<g fill="none">
+ <use href="#eightPath" stroke="white" stroke-width="46" filter="url(#glow)"/>
+ <use href="#eightPath" stroke="#f3faff" stroke-width="45"/>
+ <use href="#eightPath" stroke="#253073" stroke-width="39"/>
+ <use href="#eightPath" stroke="url(#eight)" stroke-width="36"/>
+ <use href="#eightPath" stroke="white" stroke-opacity=".24" stroke-width="10" transform="translate(-4 -7)"/>
+ <use href="#front" stroke="#221651" stroke-width="44"/>
+ <use href="#front" stroke="#d6e6ff" stroke-width="41"/>
+ <use href="#front" stroke="url(#eight)" stroke-width="37"/>
+ <use href="#front" stroke="white" opacity=".24" stroke-width="10" transform="translate(-4 -7)"/>
+</g>
+<g stroke-linejoin="round">
+ <use href="#kart" stroke="#0e0c21" stroke-width="18" y="4"/>
+ <use href="#kart" stroke="#fff" stroke-width="14"/>
+ <use href="#kart" stroke="#0a0d14" stroke-width="11"/>
+ <use href="#kart" fill="url(#silver)"/>
+ <use href="#deluxe" stroke="url(#rain)" stroke-width="14" filter="url(#glow)"/>
+ <use href="#deluxe" stroke="url(#rain)" stroke-width="7"/>
+ <use href="#deluxe" fill="#070c29" stroke="#fff" stroke-width="1.4"/>
+</g>
+<path fill="#eee" stroke="#454047" stroke-width="2.7" d="M12 16H347V143H12Z"/>
+<g fill="none" stroke="black" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(-6 1) scale(1.09 1)">
+ <path d="M89 113Q88 74 90 45C132 47 159 113 89 113Z M185 72C149 54 141 127 174 111Q184 105 185 73Q181 101 190 113M206 72V112Q207 70 231 71M247 72L246 112 M299 92C299 60 267 65 267 95C267 122 298 122 299 92Z"/>
+ <path d="M248 50L249 50" stroke-width="12"/>
+</g>
+</svg>
