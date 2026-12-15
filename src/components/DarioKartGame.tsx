@@ -263,14 +263,13 @@ export default function DarioKartGame() {
 
     const engine = new DarioKartEngine(
       canvas,
-      (snapshot) => {
+      (snapshot, nextTrackData) => {
         setHud(snapshot);
-        setTrackData(engine.getTrackData());
+        setTrackData((prev) => (prev === nextTrackData ? prev : nextTrackData));
       },
       (updatedTimes) => setBestTimes(updatedTimes)
     );
     engineRef.current = engine;
-    setTrackData(engine.getTrackData());
 
     return () => {
       engine.dispose();

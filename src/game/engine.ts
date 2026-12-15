@@ -196,7 +196,7 @@ export class DarioKartEngine {
   private lastFrameTime = 0;
   private elapsedTime = 0;
   private hudEmitAcc = 0;
-  private onHudUpdate: (snapshot: HudSnapshot) => void;
+  private onHudUpdate: (snapshot: HudSnapshot, trackData: TrackData) => void;
   private onBestTimesUpdate?: (times: BestTimesMap) => void;
   private disposed = false;
 
@@ -208,7 +208,7 @@ export class DarioKartEngine {
 
   constructor(
     canvas: HTMLCanvasElement,
-    onHudUpdate: (snapshot: HudSnapshot) => void,
+    onHudUpdate: (snapshot: HudSnapshot, trackData: TrackData) => void,
     onBestTimesUpdate?: (times: BestTimesMap) => void
   ) {
     this.canvas = canvas;
@@ -1029,47 +1029,50 @@ export class DarioKartEngine {
     const playerBestLap =
       player.lapTimes.length > 0 ? Math.min(...player.lapTimes) : null;
 
-    this.onHudUpdate({
-      phase: this.phase,
-      trackId: this.trackId,
-      trackName: this.trackData.config.name,
-      speedClass: this.speedClass,
-      mode: this.mode,
-      countdownValue: Math.ceil(this.world.countdownTimer),
-      countdownLabel,
-      rocketMeter: Math.min(1, player.revCharge / 1.8),
-      raceTime: this.world.raceTime,
-      lap: Math.min(this.trackData.config.laps, player.lap),
-      totalLaps: this.trackData.config.laps,
-      rank: player.rank,
-      totalRacers: this.world.racers.length,
-      speedKmh,
-      maxSpeedKmh: maxKmh,
-      coins: player.coins,
-      driftTier: player.driftTier,
-      driftChargeNorm: Math.min(1, player.driftCharge / 2.25),
-      boosting: player.boostTimer > 0,
-      starActive: player.starTimer > 0,
-      wrongWay: player.wrongWayTimer > 0.65,
-      incomingWarning: this.phase === 'racing' ? this.getIncomingWarning() : null,
-      heldItem: player.heldItem,
-      heldItemCharges: player.heldItemCharges,
-      rouletteActive: player.rouletteTimer > 0,
-      rouletteDisplayItem:
-        player.rouletteTimer > 0
-          ? ALL_ITEMS[this.rouletteIconIdx % ALL_ITEMS.length]
-          : player.heldItem,
-      callout: this.callout
-        ? { text: this.callout.text, color: this.callout.color, id: this.callout.id }
-        : null,
-      racers: racersSummary,
-      playerFinishTime: player.finishTime,
-      playerBestLap,
-      isNewRecord: this.isNewRecord,
-      muted: this.audio.isMuted(),
-      grandPrixRaceIndex: this.grandPrixIndex,
-      grandPrixTotalRaces: GRAND_PRIX_ORDER.length,
-    });
+    this.onHudUpdate(
+      {
+        phase: this.phase,
+        trackId: this.trackId,
+        trackName: this.trackData.config.name,
+        speedClass: this.speedClass,
+        mode: this.mode,
+        countdownValue: Math.ceil(this.world.countdownTimer),
+        countdownLabel,
+        rocketMeter: Math.min(1, player.revCharge / 1.8),
+        raceTime: this.world.raceTime,
+        lap: Math.min(this.trackData.config.laps, player.lap),
+        totalLaps: this.trackData.config.laps,
+        rank: player.rank,
+        totalRacers: this.world.racers.length,
+        speedKmh,
+        maxSpeedKmh: maxKmh,
+        coins: player.coins,
+        driftTier: player.driftTier,
+        driftChargeNorm: Math.min(1, player.driftCharge / 2.25),
+        boosting: player.boostTimer > 0,
+        starActive: player.starTimer > 0,
+        wrongWay: player.wrongWayTimer > 0.65,
+        incomingWarning: this.phase === 'racing' ? this.getIncomingWarning() : null,
+        heldItem: player.heldItem,
+        heldItemCharges: player.heldItemCharges,
+        rouletteActive: player.rouletteTimer > 0,
+        rouletteDisplayItem:
+          player.rouletteTimer > 0
+            ? ALL_ITEMS[this.rouletteIconIdx % ALL_ITEMS.length]
+            : player.heldItem,
+        callout: this.callout
+          ? { text: this.callout.text, color: this.callout.color, id: this.callout.id }
+          : null,
+        racers: racersSummary,
+        playerFinishTime: player.finishTime,
+        playerBestLap,
+        isNewRecord: this.isNewRecord,
+        muted: this.audio.isMuted(),
+        grandPrixRaceIndex: this.grandPrixIndex,
+        grandPrixTotalRaces: GRAND_PRIX_ORDER.length,
+      },
+      this.trackData
+    );
   }
 
   private loop = (now: number): void => {
